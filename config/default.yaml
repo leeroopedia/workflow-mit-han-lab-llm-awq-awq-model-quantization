@@ -1,0 +1,24 @@
+# AWQ Model Quantization — Default Configuration
+#
+# These are the standard settings used in the AWQ paper and the
+# upstream llm-awq repository.  Override via CLI flags when invoking
+# the quantize script.
+
+# ── Model ────────────────────────────────────────────────────────────
+model_path: "meta-llama/Llama-2-7b-hf"
+dtype: "float16"                   # float16 | bfloat16
+
+# ── Quantization ─────────────────────────────────────────────────────
+w_bit: 4                           # Weight bit-width (4 is standard AWQ)
+q_group_size: 128                  # Group size (128 is the default)
+zero_point: true                   # Asymmetric quantization with zero-point
+q_backend: "real"                  # "real" for packed INT4, "fake" for pseudo
+
+# ── Calibration ──────────────────────────────────────────────────────
+calib_data: "pileval"              # Calibration dataset (only "pileval" supported)
+n_samples: 128                     # Number of calibration text samples
+seqlen: 512                        # Block size in tokens
+
+# ── Paths ────────────────────────────────────────────────────────────
+dump_awq: "./awq_cache/llama-2-7b-w4-g128.pt"
+dump_quant: "./quant_cache/llama-2-7b-w4-g128.pt"
